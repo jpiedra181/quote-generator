@@ -1,0 +1,56 @@
+---
+
+---
+
+<section>
+    <article>
+        <p class="quote">
+            <i class="fa-solid fa-quote-left"></i>
+            <span class="quote-content"
+                >Don't watch the clock; do what it does. Keep going.</span
+            >
+        </p>
+        <p class="author">Sam Levenson</p>
+        <div class="buttons">
+            <button class="x bg-amber-600">
+                <i class="fa-brands fa-x-twitter"></i>
+            </button>
+            <button class="generate">Generate</button>
+        </div>
+    </article>
+    <dialog id="quoteDialog">
+        <p>Sorry, This functionality is not working right now!</p>
+        <form method="dialog">
+            <button>OK</button>
+        </form>
+    </dialog>
+</section>
+
+<script>
+    //@ts-nocheck
+    let quotes = []
+    async function loadQuotes() {
+        const res = await fetch("./src/scripts/quotes.json")
+        quotes = await res.json()
+        generateQuote()
+    }
+
+    function getRandomQuote() {
+        const random = quotes[Math.floor(Math.random() * quotes.length)]
+        document.querySelector(".quote-content").textContent = random.quote
+        document.querySelector(".author").textContent = random.author
+    }
+
+    document
+        .querySelector(".generate")
+        .addEventListener("click", getRandomQuote)
+
+    loadQuotes()
+
+    const dialog = document.getElementById("quoteDialog")
+    const openBtn = document.querySelector(".x")
+
+    openBtn.addEventListener("click", () => {
+        dialog.showModal() // opens and centers dialog
+    })
+</script>
